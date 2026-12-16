@@ -1,0 +1,113 @@
+{
+  "1": {
+    "class_type": "NunchakuQwenImageDiTLoader",
+    "inputs": {
+      "model_name": "nunchaku_qwen_image_2512_ultimate_speed_fp4.safetensors",
+      "cpu_offload": "enable",
+      "num_blocks_on_gpu": 60,
+      "use_pin_memory": "disable"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.1
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "seed": 42,
+      "steps": 50,
+      "cfg": 4.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "9",
+        0
+      ],
+      "filename_prefix": "nunchaku/nunchaku_qwen_image_2512_ultimate_speed_fp4/optimized_B_42_1024"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_nvfp4.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "An unretouched close-up photograph of a 65-year-old Brazilian man sitting near a window in an ordinary home, natural facial wrinkles, visible skin pores, gray beard stubble, realistic age spots, textured skin, slightly tired eyes, subtle expression, natural afternoon daylight, documentary photography, no beauty filter."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Plastic skin, waxy face, excessive skin smoothing, beauty filter, artificial symmetry, doll-like appearance, CGI, 3D render, illustration, anime, exaggerated eyes, unrealistic anatomy, excessive bokeh, oversharpening, glamour photography, artificial studio lighting, deformed facial features, distorted background, unnatural hair, excessive saturation, watermark."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+    "filename": "split_files/text_encoders/qwen_2.5_vl_7b_nvfp4.safetensors",
+    "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+    "bytes": 6114433446,
+    "sha256": "c7bb24d331f5df991bab2ce76a15195b12652e86a69a79823183c6a047407463",
+    "folder": "text_encoders"
+  },
+  {
+    "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+    "filename": "split_files/vae/qwen_image_vae.safetensors",
+    "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+    "bytes": 253806246,
+    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+    "folder": "vae"
+  },
+  {
+    "repo": "QuantFunc/Nunchaku-Qwen-Image-2512",
+    "filename": "nunchaku_qwen_image_2512_ultimate_speed_fp4.safetensors",
+    "revision": "d1323684c5b8029d0d2c9e3379f861abad011ba2",
+    "bytes": 11948923640,
+    "sha256": "c369755e21b64f8aa05a8d93339265a873e53a97cd312b98526581e9445b0bdc",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "QuantFunc/Nunchaku-Qwen-Image-2512",
+    "filename": "nunchaku_qwen_image_2512_balance_fp4.safetensors",
+    "revision": "d1323684c5b8029d0d2c9e3379f861abad011ba2",
+    "bytes": 13081386840,
+    "sha256": "06282a0e2252eccf3fe5c83a2680ebb519a75c53fdfec15631cd0bb150a846d0",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "Hippotes/Qwen-Image-2512-quants",
+    "filename": "qwen-image-2512-nvfp4-v2.safetensors",
+    "revision": "ae663314bac3d6a1e5142b284fe200815a98d2b1",
+    "bytes": 14896156794,
+    "sha256": "a50bd810200bc397b4cf0109020b73cea77574bfb6e94157a76bfb2ab8b315df",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "QuantFunc/Nunchaku-Qwen-Image-2512",
+    "filename": "nunchaku_qwen_image_2512_best_quality_fp4.safetensors",
+    "revision": "d1323684c5b8029d0d2c9e3379f861abad011ba2",
+    "bytes": 14591336496,
+    "sha256": "1ae0a59eda459c939dfc11f4f6e9abb3983e61e4b1812affd665cc93a35c9990",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "byteshape/Qwen-Image-2512-GGUF",
+    "filename": "Qwen-Image-2512-Q3_K_S-3.04bpw.gguf",
+    "revision": "6329dd4a8e5bb973d6898f39b90c678b6782a018",
+    "bytes": 7768800672,
+    "sha256": "94d20d35f82576220a61375d73557fac28aac61f3765acd9e3ddf63c88363614",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "byteshape/Qwen-Image-2512-GGUF",
+    "filename": "Qwen-Image-2512-Q4_K_S-3.98bpw.gguf",
+    "revision": "6329dd4a8e5bb973d6898f39b90c678b6782a018",
+    "bytes": 10166140320,
+    "sha256": "0f2966d6584f7255a9e1531b7a22f238500a4257f1419e4dc7b531520e903c84",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "byteshape/Qwen-Image-2512-GGUF",
+    "filename": "Qwen-Image-2512-Q4_K_M-4.45bpw.gguf",
+    "revision": "6329dd4a8e5bb973d6898f39b90c678b6782a018",
+    "bytes": 11353013664,
+    "sha256": "58345c931c271b28a90fa9105f9a5827bac46504a573d5e51baba11c597fa049",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "byteshape/Qwen-Image-2512-GGUF",
+    "filename": "Qwen-Image-2512-Q5_K_S-5.10bpw.gguf",
+    "revision": "6329dd4a8e5bb973d6898f39b90c678b6782a018",
+    "bytes": 13026860448,
+    "sha256": "714a5d087af2655f3005d1e3185094e4448b000b592a9c33832b72388e11c19e",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "unsloth/Qwen-Image-2512-GGUF",
+    "filename": "qwen-image-2512-Q4_K_M.gguf",
+    "revision": "899597deea5b6e8593a021684b4571e06b59ebea",
+    "bytes": 13299575328,
+    "sha256": "134aa66a4cb27b46e7528486a37d87736a03e48cea6ba88e5de2068543ec6bcc",
+    "folder": "diffusion_models"
+  },
+  {
+    "repo": "unsloth/Qwen-Image-2512-GGUF",
+    "filename": "qwen-image-2512-Q5_K_M.gguf",
+    "revision": "899597deea5b6e8593a021684b4571e06b59ebea",
+    "bytes": 15395441184,
+    "sha256": "2accd8aee680ae760bad9db5bf45a54ab336910a4716c77de515c24525b2213f",
+    "folder": "diffusion_models"
+  }
+]

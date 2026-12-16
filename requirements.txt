@@ -1,0 +1,2 @@
+# Clientes deste repositório usam somente a biblioteca padrão do Python.
+# ComfyUI e plugins são instalados separadamente.

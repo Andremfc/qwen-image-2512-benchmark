@@ -1,0 +1,110 @@
+{
+  "1": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "Qwen-Image-2512-Q5_K_S-5.10bpw.gguf"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_nvfp4.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "A candid, unretouched smartphone photograph of a 24-year-old East Asian woman with short, slightly messy black bob hair, standing inside a modest university dormitory room. She is wearing a simple white off-shoulder cotton blouse, looking directly into the camera with a subtle, natural, slightly asymmetric smile. Behind her are a wooden desk, a metal bunk bed with casually arranged bedding, books and ordinary personal belongings. Soft natural daylight enters from a nearby window. Realistic skin pores, faint blemishes, subtle freckles, fine facial hair, natural under-eye texture, individual hair strands, imperfect hair placement, realistic facial asymmetry, authentic human expression, physically plausible lighting, natural skin tones, ordinary smartphone camera photography. No beauty filter, no professional retouching, no cinematic grading. The photograph should feel like a genuine everyday snapshot rather than an AI-generated portrait."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Plastic skin, waxy face, excessive skin smoothing, beauty filter, artificial symmetry, doll-like appearance, CGI, 3D render, illustration, anime, exaggerated eyes, unrealistic anatomy, excessive bokeh, oversharpening, glamour photography, artificial studio lighting, deformed facial features, distorted background, unnatural hair, excessive saturation, watermark."
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 3.1
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "seed": 42,
+      "steps": 50,
+      "cfg": 4.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "9",
+        0
+      ],
+      "filename_prefix": "gguf/Qwen-Image-2512-Q5_K_S-5.10bpw/conventional_A_42_1024"
+    }
+  }
+}

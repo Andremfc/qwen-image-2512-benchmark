@@ -1,0 +1,32 @@
+diff --git a/model_base/qwenimage.py b/model_base/qwenimage.py
+index 2c9fe37..9af0b68 100644
+--- a/model_base/qwenimage.py
++++ b/model_base/qwenimage.py
+@@ -66,9 +66,9 @@ class NunchakuQwenImage(QwenImage):
+             if k not in sd:
+                 if ".wcscales" not in k:
+                     raise ValueError(f"Key {k} not found in state_dict")
+-                sd[k] = torch.ones_like(state_dict[k])
++                sd[k] = torch.ones_like(state_dict[k], device="cpu")
+         for n, m in diffusion_model.named_modules():
+             if isinstance(m, SVDQW4A4Linear):
+                 if m.wtscale is not None:
+                     m.wtscale = sd.pop(f"{n}.wtscale", 1.0)
+-        diffusion_model.load_state_dict(sd, strict=True)
++        diffusion_model.load_state_dict(sd, strict=True, assign=True)
+diff --git a/nodes/models/qwenimage.py b/nodes/models/qwenimage.py
+index e8fdba8..6ff084d 100644
+--- a/nodes/models/qwenimage.py
++++ b/nodes/models/qwenimage.py
+@@ -95,8 +95,9 @@ def load_diffusion_model_state_dict(
+     if model_options.get("fp8_optimizations", False):
+         model_config.optimizations["fp8"] = True
+ 
+-    model = model_config.get_model(new_sd, "", load_device)
+-    model = model.to(offload_device)
++    # Build shapes without allocating a second CPU copy of the quantized weights.
++    model_config.unet_config["transformer_offload_device"] = torch.device("meta")
++    model = model_config.get_model(new_sd, "", torch.device("meta"))
+     model.load_model_weights(new_sd, "")
+     return NunchakuModelPatcher(model, load_device=load_device, offload_device=offload_device)
+ 
